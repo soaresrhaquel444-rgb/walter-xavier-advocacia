@@ -47,7 +47,7 @@ section{padding:72px 20px}
 .video-box{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:44px;align-items:center;max-width:980px;margin:auto}
 .video-frame{position:relative;border-radius:22px;overflow:hidden;border:2px solid rgba(240,166,200,.5);aspect-ratio:1/1;background:#000}
 .video-frame video{width:100%;height:100%;object-fit:cover}
-.sound{position:absolute;right:12px;bottom:12px;background:rgba(10,32,24,.85);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font:700 13px 'Manrope';cursor:pointer}
+.sound{position:absolute;right:12px;bottom:12px;background:rgba(10,32,24,.85);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:0;width:38px;height:38px;justify-content:center;font-size:17px;font:700 13px 'Manrope';cursor:pointer}
 .video-txt h2{font-family:'Fraunces',serif;font-size:clamp(28px,5.5vw,42px);line-height:1.18;margin-bottom:16px;text-wrap:balance}
 .video-txt p{color:#c9d6c6;margin-bottom:16px}
 .sobre{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:52px;align-items:center}
@@ -111,7 +111,7 @@ footer{background:var(--navy);color:#c9d6c6;padding:56px 20px 34px}
 <div class="urgent"><h2>Parente preso ou sendo acusado?</h2><p>Ninguém deve ser tratado como culpado antes do julgamento. Chame direto no WhatsApp e explique o caso.</p><a class="btn" href="https://wa.me/5582981705246">Falar agora no WhatsApp</a></div>
 
 <section id="video" class="dark"><div class="wrap"><div class="video-box">
-<div class="video-frame"><video id="vid" src="walter-video.mp4" poster="walter-video-poster.jpg" autoplay muted loop playsinline></video><button class="sound" id="soundBtn" type="button">🔊 Som</button></div>
+<div class="video-frame"><video id="vid" src="walter-video.mp4" poster="walter-video-poster.jpg" autoplay muted loop playsinline></video><button class="sound" id="soundBtn" type="button">🔊</button></div>
 <div class="video-txt"><div class="eyebrow">Vídeo do Dr. Walter</div><h2>Presunção de inocência é garantia, não favor</h2>
 <p>Neste vídeo, o Dr. Walter explica que desrespeitar a presunção de inocência pode gerar situações fora de controle, inclusive tragédia, quando a imagem de um investigado é exposta como se ele já fosse culpado.</p>
 <p>É a defesa que ele faz todos os dias: processo justo, sem abuso estatal e sem julgamento antecipado.</p>
@@ -154,6 +154,8 @@ footer{background:var(--navy);color:#c9d6c6;padding:56px 20px 34px}
 <a class="float" href="https://wa.me/5582981705246">WhatsApp</a>
 <script>
 var v=document.getElementById('vid'),b=document.getElementById('soundBtn');
-b.addEventListener('click',function(){v.muted=!v.muted;b.textContent=v.muted?'🔊 Som':'🔇 Silenciar';if(!v.muted)v.play();});
+b.addEventListener('click',function(){v.muted=!v.muted;b.textContent=v.muted?'🔊':'🔇';if(!v.muted)v.play();});
 </script>
+
+<script>(function(){var b=document.getElementById('soundBtn');if(!b)return;var v=b.parentElement.querySelector('video')||document.querySelector('video');var t;function hide(){clearTimeout(t);t=setTimeout(function(){b.style.opacity='0';b.style.pointerEvents='none';},1200);}b.style.transition='opacity .4s';b.addEventListener('click',hide);if(v){v.addEventListener('click',function(){b.style.opacity='1';b.style.pointerEvents='auto';hide();});}})();</script>
 </body></html>
